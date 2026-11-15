@@ -475,6 +475,9 @@ const	char	*prefix;
 		}
 	}
 
+	if (!*nick)
+		return;
+
 	new_n = (Nick *)new_malloc(sizeof(Nick));
 	new_n->nick = malloc_strdup(nick);
 	new_n->userhost = NULL;

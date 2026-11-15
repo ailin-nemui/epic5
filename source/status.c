@@ -273,7 +273,13 @@ char	*convert_sub_format (const char *format, char c)
 		}
 
 		format++;
-		if (*format == c && dont_got_it)
+		if (!*format)
+		{
+			buffer[pos++] = '%';
+			buffer[pos++] = '%';
+			break;
+		}
+		else if (*format == c && dont_got_it)
 		{
 			dont_got_it = 0;
 			buffer[pos++] = '%';

@@ -1662,7 +1662,10 @@ void userhostbase (int refnum, char *args, const char *subargs, void (*line) (in
 			server_query_reqd++;
 
 		else if (!my_strnicmp(nick, "-count", 3))
-			count = atol(nonull(new_next_arg(args, &args)));
+		{
+			if ((count = atol(nonull(new_next_arg(args, &args)))) < 1)
+				count = 5;
+		}
 
 		else if (!my_strnicmp(nick, "-cmd", 2))
 		{
@@ -1841,7 +1844,7 @@ void	userhost_returned (int refnum, const char *from, const char *comm, const ch
 			item.connected = 1;
 			nick = next_arg(results, &results);
 			user = strchr(nick, '=');
-			if (!user)
+			if (!user || !user[1])
 			{
 				yell("Can't parse useless USERHOST reply [%s]", 
 						ArgList[0]);

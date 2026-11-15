@@ -256,12 +256,12 @@ static	int	recursive = 0;
 	old_logref = current_log_refnum;
 	current_log_refnum = logref;
 
-	/* Do this first */
-	/* Either do mangling or /set no_control_log, but never both! */
-	if (mangler == 0)
+	/* If you didn't specify a mangler, then look for a fallback. */
+	if (mangler == 0 && logfile_line_mangler)
 		mangler = logfile_line_mangler;
-	else if (get_int_var(NO_CONTROL_LOG_VAR))
-		mangler |= STRIP_UNPRINTABLE;
+	if (mangler == 0 && get_int_var(NO_CONTROL_LOG_VAR))
+		mangler = STRIP_UNPRINTABLE;
+
 	if (mangler)
 		local_line = new_normalize_string(line, 1, mangler);
 	else

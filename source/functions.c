@@ -8835,7 +8835,8 @@ BUILT_IN_FUNCTION(function_hex, input)
 		GET_INT_ARG(value, input);
 	}
 
-	if (digits == 0)
+	/* I'm sorry, but don't be unreasonable here */
+	if (digits < 1 || digits > 100)
 		RETURN_EMPTY;
 
 	retval = new_malloc(digits + 1);

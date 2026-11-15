@@ -776,7 +776,7 @@ void	send_ctcp (int request, const char *to, const char *type, const char *forma
 static	time_t	last_ctcp_reply = 0;
 
 	/* Make sure that the final \001 doesnt get truncated */
-	if ((len = IRCD_BUFFER_SIZE - (12 + strlen(to))) <= 0)
+	if ((len = IRCD_BUFFER_SIZE - (12 + strlen(to))) < 2)
 		return;				/* Whatever. */
 	putbuf2 = alloca(len);
 
