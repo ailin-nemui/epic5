@@ -1484,3 +1484,4 @@ THE CHANGELOG SINCE THE LAST RELEASE:
 * Synced up all of the bug fixes from 3107 and 3108 to epic5.
 * Fix typo with (sizeof(argv)/sizeof(*argv)) (rb skered)
 * Synced up all of the bug fixes up to 3111 to epic5.
+* Fix unrequired new_free()s (rb tjh) and claude bugs.

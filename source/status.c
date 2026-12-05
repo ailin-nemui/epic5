@@ -297,6 +297,7 @@ char	*convert_sub_format (const char *format, char c)
 		{
 			buffer[pos++] = '%';
 			buffer[pos++] = '%';
+			format++;
 		}
 	}
 

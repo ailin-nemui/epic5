@@ -1682,9 +1682,6 @@ void	destroy_input_line (void *p)
 {
 	InputLine *	my_input_line = (InputLine *)p;
 
-	new_free(&my_input_line->input_buffer);
-	new_free((char **)&my_input_line->logical_chars);
-	new_free((char **)&my_input_line->logical_columns);
         new_free(&my_input_line->ind_right);
         new_free(&my_input_line->ind_left);
         new_free(&my_input_line->input_prompt);

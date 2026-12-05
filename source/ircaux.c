@@ -1263,6 +1263,7 @@ ssize_t	rstristr (const char *start, const char *srch)
 		if (previous_code_point2(start, p, &offset) == 0)
 			return -1;		/* Not found */
 
+		p += offset;
 	}
 
 	return -1;

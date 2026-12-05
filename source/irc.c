@@ -52,7 +52,7 @@ const char internal_version[] = "20250227";
 /*
  * In theory, this number is incremented for every commit.
  */
-const unsigned long	commit_id = 2169;
+const unsigned long	commit_id = 2170;
 
 /*
  * As a way to poke fun at the current rage of naming releases after
@@ -224,7 +224,6 @@ static		char	switch_help[] =
       -h\tPrint this help message                                     \n\
       -q\tThe program will not load your .ircrc file                  \n\
       -s\tThe program will not connect to a server upon startup       \n\
-      -S\tEach argument will be tokenised by whitechar                \n\
       -v\tPrint the version of this irc client and exit               \n\
       -x\tRun the client in full X_DEBUG mode                         \n\
       -c <chan>\tJoin <chan> after first connection to a server       \n\
